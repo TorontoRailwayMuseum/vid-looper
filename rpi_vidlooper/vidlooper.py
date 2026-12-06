@@ -129,7 +129,7 @@ class VidLooper(object):
                 # Kill any previous video player process
                 self._kill_process()
                 Popen('clear').wait()
-                print("Switching video, this might take a few seconds...")
+                print("\n\nSwitching video, this might take a few seconds...")
 
                 # Start a new video player process, capture STDOUT to keep the
                 # screen clear. Set a session ID (os.setsid) to allow us to kill
