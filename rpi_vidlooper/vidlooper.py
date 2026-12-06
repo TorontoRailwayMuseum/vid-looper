@@ -128,12 +128,13 @@ class VidLooper(object):
             if filename != self._active_vid or self.restart_on_press:
                 # Kill any previous video player process
                 self._kill_process()
-                Popen('clear')
+                Popen('clear').wait()
+                print("Switching video, this might take a few seconds...")
 
                 # Start a new video player process, capture STDOUT to keep the
                 # screen clear. Set a session ID (os.setsid) to allow us to kill
                 # the whole video player process tree.
-                cmd = ['cvlc', '--play-and-exit', '--fullscreen', '--no-video-title-show', '--aout=alsa'] # ['omxplayer', '-b', '-o', self.audio]
+                cmd = ['cvlc', '--quiet', '--play-and-exit', '--fullscreen', '--no-video-title-show', '--aout=alsa'] # ['omxplayer', '-b', '-o', self.audio]
                 if self.loop:
                     cmd += ['--loop']
                 if self.no_osd:
