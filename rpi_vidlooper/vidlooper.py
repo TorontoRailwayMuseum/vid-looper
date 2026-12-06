@@ -128,6 +128,7 @@ class VidLooper(object):
             if filename != self._active_vid or self.restart_on_press:
                 # Kill any previous video player process
                 self._kill_process()
+                Popen('clear')
 
                 # Start a new video player process, capture STDOUT to keep the
                 # screen clear. Set a session ID (os.setsid) to allow us to kill
